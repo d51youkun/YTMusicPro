@@ -42,6 +42,7 @@ jobs:
             --exclude='.git/' \
             --exclude='.github/workflows/' \
             --exclude='.upstream-sync-sha' \
+            --exclude='patches/' \
             /tmp/upstream/ ./
           if [ -d /tmp/upstream/.github/workflows ]; then
             mkdir -p .upstream-workflows
@@ -180,6 +181,8 @@ jobs:
           print("scrubbed:", ", ".join(changed) if changed else "(none)")
           SCRUB_EOF
           python3 /tmp/scrub.py "$OWN_REPO" .
+          # Local patches overlay: survives upstream syncs.
+          if [ -d patches ]; then cp -R patches/. ./; fi
           git config user.name "d51youkun"
           git config user.email "231897885+d51youkun@users.noreply.github.com"
           git add -A
