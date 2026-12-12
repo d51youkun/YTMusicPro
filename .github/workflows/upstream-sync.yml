@@ -66,6 +66,7 @@ jobs:
           PROTECT = [
               r"https://github\.com/Mark02-2012/(?:MaxTube/releases/download|YTPlusM/releases/download)[^\s\"')\]]*",
               r"https://github\.com/Mark02-2012/(?:YTLowContrastMode|YTPlaybackFix|RYMD-MaxMusic)\.git",
+              r"RYMD-MaxMusic(?![\w-])",
               r"com\.dvntm\.ytlite",
               r"com\.mark02-2012\.ytmusicultimate",
           ]
