@@ -10,25 +10,25 @@ on:
         default: false
 
       enable_rymd:
-        description: "Generate Return-YouTube-Music-Dislikes (MaxMusic)"
+        description: "Generate Return-YouTube-Music-Dislikes (YTMusicPro)"
         type: boolean
         required: true
         default: false
 
       enable_ytmabc:
-        description: "Generate YTMABConfig (MaxMusic)"
+        description: "Generate YTMABConfig (YTMusicPro)"
         type: boolean
         required: true
         default: false
 
       enable_youmusicpip:
-        description: "Generate YouMusicPiP (MaxMusic)"
+        description: "Generate YouMusicPiP (YTMusicPro)"
         type: boolean
         required: true
         default: false
 
       enable_volumeboostyt:
-        description: "Generate VolumeBoostYT (MaxMusic)"
+        description: "Generate VolumeBoostYT (YTMusicPro)"
         type: boolean
         required: true
         default: false

@@ -1,11 +1,11 @@
 Package: com.mark02-2012.ytmusicultimate
-Name: YTMusicUltimate
+Name: YTMusicPro
 Version: 0.0.1
 Architecture: iphoneos-arm
 Description: YouTube Music Premium
-Maintainer: Mark02-2012
-Author: dayanch96 & ginsu
+Maintainer: d51youkun
+Author: d51youkun
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000)
-Icon: https://raw.githubusercontent.com/dayanch96/YTMusicUltimate/refs/heads/main/Resources/icon.png
-SileoDepiction: https://raw.githubusercontent.com/dayanch96/YTMusicUltimate/main/Resources/depiction.json
+Icon: https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/icon.png
+SileoDepiction: https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/depiction.json

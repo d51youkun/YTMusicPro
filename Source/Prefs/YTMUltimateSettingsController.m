@@ -123,11 +123,7 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"settingsSection"];
 
         NSArray *settingsData = @[
-            @{@"title": LOC(@"PREMIUM_SETTINGS"), @"image": @"flame"},
-            @{@"title": LOC(@"PLAYER_SETTINGS"), @"image": @"play.rectangle"},
-            @{@"title": LOC(@"THEME_SETTINGS"), @"image": @"paintbrush"},
-            @{@"title": LOC(@"NAVBAR_SETTINGS"), @"image": @"sidebar.trailing"},
-            @{@"title": LOC(@"TABBAR_SETTINGS"), @"image": @"dock.rectangle"}
+            @{@"text": LOC(@"SOURCE_CODE"), @"detail": LOC(@"SOURCE_CODE_DESC"), @"image": @"github-24@2x"}
         ];
 
         NSDictionary *settingData = settingsData[indexPath.row];
@@ -163,9 +159,6 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"linkSection"];
 
         NSArray *settingsData = @[
-            @{@"text": [NSString stringWithFormat:LOC(@"TWITTER"), @"Ginsu"],  @"detail": LOC(@"TWITTER_DESC"), @"image": @"ginsu-24@2x"},
-            @{@"text": [NSString stringWithFormat:LOC(@"TWITTER"), @"Dayanch96"], @"detail": LOC(@"TWITTER_DESC"), @"image": @"dayanch96-24@2x"},
-            @{@"text": LOC(@"DISCORD"), @"detail": LOC(@"DISCORD_DESC"), @"image": @"discord-24@2x"},
             @{@"text": LOC(@"SOURCE_CODE"), @"detail": LOC(@"SOURCE_CODE_DESC"), @"image": @"github-24@2x"}
         ];
 
@@ -241,10 +234,7 @@
     }
 
     if (indexPath.section == 3) {
-        NSArray *urls = @[@"https://twitter.com/ginsudev",
-                        @"https://twitter.com/dayanch96",
-                        @"https://discord.gg/VN9ZSeMhEW",
-                        @"https://github.com/dayanch96/YTMusicUltimate"];
+        NSArray *urls = @[@"https://github.com/d51youkun/YTMusicPro"];
 
         if (indexPath.row >= 0 && indexPath.row < urls.count) {
             NSURL *url = [NSURL URLWithString:urls[indexPath.row]];

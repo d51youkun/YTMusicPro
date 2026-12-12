@@ -1,6 +1,6 @@
   {
     "minVersion": "0.1",
-    "headerImage": "https://raw.githubusercontent.com/dayanch96/YTMusicUltimate/refs/heads/main/Resources/banner.png",
+    "headerImage": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/banner.png",
     "class": "DepictionTabView",
     "tintColor": "#E36678",
     "tabs": [
@@ -25,23 +25,23 @@
                     "screenshots": [
                         {
                             "accessibilityText": "Screenshot0",
-                            "url": "https://raw.githubusercontent.com/dayanch96/YTMusicUltimate/refs/heads/main/Resources/scrn1.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn1.png"
                         },
                         {
                             "accessibilityText": "Screenshot1",
-                            "url": "https://raw.githubusercontent.com/dayanch96/YTMusicUltimate/refs/heads/main/Resources/scrn2.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn2.png"
                         },
                         {
                             "accessibilityText": "Screenshot2",
-                            "url": "https://raw.githubusercontent.com/dayanch96/YTMusicUltimate/refs/heads/main/Resources/scrn3.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn3.png"
                         },
                         {
                             "accessibilityText": "Screenshot3",
-                            "url": "https://raw.githubusercontent.com/dayanch96/YTMusicUltimate/refs/heads/main/Resources/scrn4.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn4.png"
                         },
                         {
                             "accessibilityText": "Screenshot4",
-                            "url": "https://raw.githubusercontent.com/dayanch96/YTMusicUltimate/refs/heads/main/Resources/scrn5.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn5.png"
                         }
                     ],
                     "itemSize": "{160, 275.41333333333336}",
@@ -63,7 +63,7 @@
                     "class": "DepictionSpacerView"
                 },
                 {
-                    "text": "dayanch96 & ginsu",
+                    "text": "d51youkun & d51youkun",
                     "class": "DepictionTableTextView",
                     "title": "Developers"
                 },
