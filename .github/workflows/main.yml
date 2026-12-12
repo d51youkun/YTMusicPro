@@ -50,6 +50,12 @@ on:
         required: true
         type: string
 
+      version:
+        description: "YTMusicPro version"
+        default: "1.0.1"
+        required: true
+        type: string
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -237,7 +243,7 @@ jobs:
 
       - name: Inject tweaks into provided IPA
         run: |
-          cyan -i ytm.ipa -o ${{ env.RELEASE_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}.ipa -uwsf *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} 
+          cyan -i ytm.ipa -o ${{ env.RELEASE_PREFIX }}_${{ inputs.version }}_${{ env.YTM_VERSION }}.ipa -uwsf *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} 
 
       - name: Determines the Release Tag Prefix
         run: |
@@ -255,13 +261,14 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ env.TAG_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}_(${{ github.run_number }})
-          name: ${{ env.RELEASE_PREFIX }} 1.0.0 (YouTube Music ${{ env.YTM_VERSION }})
-          files: ${{ env.RELEASE_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}.ipa
+          tag_name: ${{ env.TAG_PREFIX }}_${{ inputs.version }}_${{ env.YTM_VERSION }}_(${{ github.run_number }})
+          name: ${{ env.RELEASE_PREFIX }} ${{ inputs.version }} (YouTube Music ${{ env.YTM_VERSION }})
+          files: ${{ env.RELEASE_PREFIX }}_${{ inputs.version }}_${{ env.YTM_VERSION }}.ipa
           body: |
-            YTMusicPro 1.0.0
+            YTMusicPro ${{ inputs.version }}
             Base app: YouTube Music ${{ env.YTM_VERSION }}
             Downloads tab crash fix for the latest version.
+            Last.fm scrobbler removed: the last.fm login page no longer opens on launch.
           draft: true
 
       - name: Output Release URL
