@@ -12,10 +12,10 @@
 "FORCE_PREMIUM_DESC" = "Forcibly enables premium features.\nThis option also disables Samples tab";
 
 "PLAYER_SETTINGS" = "プレーヤーオプション";
-"DOWNLOAD_AUDIO" = "Download audio";
-"DOWNLOAD_AUDIO_DESC" = "Adds the option to download audio by pressing the YTMUltimate button in the player";
-"DOWNLOAD_COVER" = "Download cover image";
-"DOWNLOAD_COVER_DESC" = "Adds the option to download cover image by pressing the YTMUltimate button in the player";
+"DOWNLOAD_AUDIO" = "音声をダウンロード";
+"DOWNLOAD_AUDIO_DESC" = "プレーヤーのYTMUltimateボタンから音声をダウンロードできるようにします";
+"DOWNLOAD_COVER" = "カバー画像をダウンロード";
+"DOWNLOAD_COVER_DESC" = "プレーヤーのYTMUltimateボタンからカバー画像をダウンロードできるようにします";
 "PLAYBACK_RATE_BUTTON" = "再生速度ボタンを表示";
 "PLAYBACK_RATE_BUTTON_DESC" = "再生速度を変更できます";
 "SELECTABLE_LYRICS" = "歌詞のテキスト選択";
@@ -65,7 +65,7 @@
 "HOME" = "Home";
 "EXPLORE" = "Explore";
 "LIBRARY" = "Library";
-"DOWNLOADS" = "Downloads";
+"DOWNLOADS" = "ダウンロード";
 
 "TAB_SETTINGS" = "Tab settings";
 "REMOVE_TABBAR_LABELS" = "No tab bar labels";
@@ -73,7 +73,7 @@
 "HIDE_SAMPLES" = "Hide Samples tab";
 "HIDE_EXPLORE" = "Hide Explore tab";
 "HIDE_LIBRARY" = "Hide Library tab";
-"HIDE_DOWNLOADS" = "Hide Downloads tab";
+"HIDE_DOWNLOADS" = "ダウンロードタブを非表示";
 
 "CLEAR_CACHE" = "Clear cache";
 
@@ -97,25 +97,25 @@
 "YES" = "はい";
 "REGIONAL_RESTRICTION" = "Looks like YouTube Music restricted in your country.\n\n Please use VPN to get access to YouTube Music.";
 
-"DONT_RUSH" = "Don't rush brilliance";
-"DONT_RUSH_DESC" = "Required to play the song to extract the link";
-"SELECT_ACTION" = "Select Action";
-"DOWNLOADING" = "Downloading";
-"DOWNLOAD_PREMIUM" = "Download (Premium required)";
-"OOPS" = "Oops\nsomething went wrong";
-"LINK_NOT_FOUND" = "Link not found";
-"SAVED_TO_PHOTOS" = "Saved to Photos";
-"DONE" = "Done";
+"DONT_RUSH" = "ちょっと待って";
+"DONT_RUSH_DESC" = "リンクを取得するには曲を再生する必要があります";
+"SELECT_ACTION" = "操作を選択";
+"DOWNLOADING" = "ダウンロード中";
+"DOWNLOAD_PREMIUM" = "ダウンロード（プレミアムが必要）";
+"OOPS" = "おっと\n問題が発生しました";
+"LINK_NOT_FOUND" = "リンクが見つかりません";
+"SAVED_TO_PHOTOS" = "写真に保存しました";
+"DONE" = "完了";
 "FOUND_SEGMENT" = "Found offtopic segment";
 "SEGMENT_SKIPPED" = "Offtopic has been skipped";
 "SKIP" = "Skip";
 "UNSKIP" = "Unskip";
 
-"EMPTY" = "Content you download will show here";
-"REMOVE_ALL" = "Remove all audios";
-"SHARE_ALL" = "Share all audios";
-"PREPARING" = "Preparing...";
-"DELETE_MESSAGE" = "Are you sure you want to delete %@?";
-"ALL_DOWNLOADS" = "all download audios"; //keep it lowercase
-"DELETE" = "Delete";
-"RENAME" = "Rename";
+"EMPTY" = "ダウンロードしたコンテンツがここに表示されます";
+"REMOVE_ALL" = "すべての音声を削除";
+"SHARE_ALL" = "すべての音声を共有";
+"PREPARING" = "準備中…";
+"DELETE_MESSAGE" = "%@を削除しますか？";
+"ALL_DOWNLOADS" = "すべてのダウンロード音声"; //keep it lowercase
+"DELETE" = "削除";
+"RENAME" = "名前を変更";
