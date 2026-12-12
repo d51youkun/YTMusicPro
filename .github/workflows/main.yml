@@ -187,7 +187,7 @@ jobs:
       - name: Build Return-YouTube-Music-Dislikes
         if: ${{ inputs.enable_rymd }}
         run: |
-          cd RYMD-YTMusicPro && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          cd RYMD-MaxMusic && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
           mv packages/*.deb ../rymd.deb
 
       - name: Build YTMABConfig
@@ -233,7 +233,7 @@ jobs:
 
       - name: Inject tweaks into provided IPA
         run: |
-          cyan -i ytm.ipa -o ${{ env.RELEASE_PREFIX }}_2.4.1_${{ env.YTM_VERSION }}.ipa -uwsf *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} 
+          cyan -i ytm.ipa -o ${{ env.RELEASE_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}.ipa -uwsf *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} 
 
       - name: Determines the Release Tag Prefix
         run: |
@@ -251,9 +251,13 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ env.TAG_PREFIX }}_${{ env.YTM_VERSION }}_2.4.1_(${{ github.run_number }})
-          name: ${{ env.RELEASE_PREFIX }} 2.4.1 and ${{ env.YTM_VERSION }} 
-          files: ${{ env.RELEASE_PREFIX }}_2.4.1_${{ env.YTM_VERSION }}.ipa
+          tag_name: ${{ env.TAG_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}_(${{ github.run_number }})
+          name: ${{ env.RELEASE_PREFIX }} 1.0.0 (YouTube Music ${{ env.YTM_VERSION }})
+          files: ${{ env.RELEASE_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}.ipa
+          body: |
+            YTMusicPro 1.0.0
+            Base app: YouTube Music ${{ env.YTM_VERSION }}
+            Downloads tab crash fix for the latest version.
           draft: true
 
       - name: Output Release URL
