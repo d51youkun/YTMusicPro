@@ -283,9 +283,20 @@ jobs:
                   if plist_re.match(item.filename):
                       info = plistlib.loads(zin.read(item.filename))
                       cur = info.get("CFBundleShortVersionString")
+                      changed = False
                       if cur in (real, mod):
                           info["CFBundleShortVersionString"] = mod
                           info["CFBundleVersion"] = mod
+                          changed = True
+                      if item.filename == f"{main_app}/Info.plist" and not info.get(
+                          "NSPhotoLibraryAddUsageDescription"
+                      ):
+                          info["NSPhotoLibraryAddUsageDescription"] = (
+                              "This lets YTMusicPro save downloaded videos "
+                              "to your photo library."
+                          )
+                          changed = True
+                      if changed:
                           rewritten.append(item.filename)
                           zout.writestr(zi, plistlib.dumps(info, fmt=plistlib.FMT_BINARY))
                           continue
@@ -327,6 +338,8 @@ jobs:
             Downloads tab crash fix for the latest version.
             Last.fm scrobbler removed: the last.fm login page no longer opens on launch.
             Internal version now shows the YTMusicPro version in My Apps (like LINE); in-process the app declares the real YouTube Music version.
+            Download dialogs and the Downloads tab are now in Japanese.
+            Downloaded videos are also copied to the Photos app (originals stay in the Downloads tab; audio files cannot be saved to Photos).
           draft: true
 
       - name: Output Release URL
