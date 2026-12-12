@@ -2,6 +2,7 @@ name: Upstream sync
 
 # Mark02-2012/MaxMusic (MYmain) の新しい変更を自動で取り込む。
 # 6時間ごとに上流を確認し、変わっていたらこのリポジトリへ反映してコミットする。
+# 取り込み時に元開発者の名前・Telegram・寄付リンク等の表記は除去する。
 on:
   schedule:
     - cron: "17 */6 * * *"
@@ -22,20 +23,17 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Sync from Mark02-2012/MaxMusic
+      - name: Sync from upstream
         env:
           UPSTREAM_REPO: Mark02-2012/MaxMusic
           UPSTREAM_BRANCH: MYmain
+          OWN_REPO: YTMusicPro
         run: |
           set -euo pipefail
           git clone --depth 1 --branch "$UPSTREAM_BRANCH" \
             "https://github.com/${UPSTREAM_REPO}.git" /tmp/upstream
           UP_SHA="$(git -C /tmp/upstream rev-parse HEAD)"
           echo "Upstream HEAD: $UP_SHA"
-          if [ -f .upstream-sync-sha ] && [ "$(cat .upstream-sync-sha)" = "$UP_SHA" ]; then
-            echo "Already up to date."
-            exit 0
-          fi
           # 上流の全ファイルを反映する。
           # .github/workflows/ は GITHUB_TOKEN では書き換えられないため除外し、
           # 代わりに .upstream-workflows/ に写しを置く（差分が見えるように）。
@@ -50,6 +48,138 @@ jobs:
             rsync -a --delete /tmp/upstream/.github/workflows/ .upstream-workflows/
           fi
           printf '%s' "$UP_SHA" > .upstream-sync-sha
+          cat > /tmp/scrub.py <<'SCRUB_EOF'
+          #!/usr/bin/env python3
+          """Remove original-developer branding (names, Telegram, donation links)
+          from a synced tree. Usage: scrub.py <repo-name> [root]
+          Functional build references (deb download / tweak clone URLs on the
+          upstream account) are preserved so builds keep working.
+          LICENSE files are never touched.
+          """
+          import os, re, sys
+
+          REPO = sys.argv[1]
+          ROOT = sys.argv[2] if len(sys.argv) > 2 else "."
+          OWN = f"https://github.com/d51youkun/{REPO}"
+
+          PROTECT = [
+              r"https://github\.com/Mark02-2012/(?:MaxTube/releases/download|YTPlusM/releases/download)[^\s\"')\]]*",
+              r"https://github\.com/Mark02-2012/(?:YTLowContrastMode|YTPlaybackFix|RYMD-MaxMusic)\.git",
+              r"com\.dvntm\.ytlite",
+              r"com\.mark02-2012\.ytmusicultimate",
+          ]
+
+          TEXT_EXT = {".md", ".yml", ".yaml", ".json", ".txt", ".strings", ".plist"}
+          TEXT_NAMES = {"control", "Makefile", "codemagic.yaml"}
+          EXTRA_FILES = {"Source/Prefs/YTMUltimateSettingsController.m"}
+          DELETE_FILES = [".github/FUNDING.yml", "Resources/telegram.png",
+                          "Resources/MaxTube_logo.png", "Resources/MaxTube_logo.jpg"]
+
+          def scrub(text):
+              protected = []
+              def stash(m):
+                  protected.append(m.group(0))
+                  return f"\x00{len(protected)-1}\x00"
+              for pat in PROTECT:
+                  text = re.sub(pat, stash, text)
+
+              # Telegram picture block in README
+              text = re.sub(r'<p align="center">\s*<a href="https://t\.me/[^"]*">\s*<picture>.*?</picture>\s*</a>\s*</p>\s*',
+                            "", text, flags=re.S)
+              # Special thanks / credits section to end of README
+              text = re.sub(r"\n## Special thanks.*\Z", "\n", text, flags=re.S)
+              text = re.sub(r"(?m)^- \[Special thanks\]\(#special-thanks\)\n", "", text)
+
+              reps = [
+                  (r"https://t\.me/Mark02workshop_official", OWN),
+                  (r"Mark02workshop_official", "d51youkun"),
+                  (r"https://patreon\.com/dayanch96", OWN),
+                  (r"https://buymeacoffee\.com/dayanch96", OWN + "/releases"),
+                  (r"My Patreon", "GitHub"),
+                  (r"Buy me a coffee", "Releases"),
+                  (r"https://ginsu\.dev/repo", OWN),
+                  (r"https://github\.com/Mark02-2012/MaxMusic/releases/download/\S+?(?=[\s)\]]|$)", OWN + "/releases"),
+                  (r"https://raw\.githubusercontent\.com/dayanch96/YTLite/(?:refs/heads/)?main/", "https://raw.githubusercontent.com/d51youkun/YouTubePro/main/"),
+                  (r"https://raw\.githubusercontent\.com/dayanch96/YTMusicUltimate/(?:refs/heads/)?main/", "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/"),
+                  (r"https://github\.com/dayanch96/YTLite", "https://github.com/d51youkun/YouTubePro"),
+                  (r"https://github\.com/dayanch96/YTMusicUltimate", "https://github.com/d51youkun/YTMusicPro"),
+                  (r"https://github\.com/ginsudev/YTMusicUltimate", "https://github.com/d51youkun/YTMusicPro"),
+                  (r"http://dvntm0\.github\.io/#jb", OWN),
+                  (r"repository:\s*Mark02-2012/MaxTube\s*\n", ""),
+                  (r"GH_REPO=\"Mark02-2012/MaxTube\"", "GH_REPO=\"d51youkun/YouTubePro\""),
+                  (r"Resources/MaxTube_logo\.png", "Resources/icon.png"),
+                  (r"\(credits to @Ilhamaji\)", ""),
+                  (r"@Ilhamaji", "@d51youkun"),
+                  (r"[Dd]ayanch96", "d51youkun"),
+                  (r"ginsudev", "d51youkun"),
+                  (r"[Gg]insu", "d51youkun"),
+                  (r"Mark02-2012", "d51youkun"),
+                  (r"Mark02", "d51youkun"),
+                  (r"[Tt]elegram", "GitHub"),
+                  (r"MaxTube", "YouTubePro"),
+                  (r"maxtube", "youtubepro"),
+                  (r"MaxMusic", "YTMusicPro"),
+                  (r"maxmusic", "ytmusicpro"),
+              ]
+              for pat, rep in reps:
+                  text = re.sub(pat, rep, text)
+
+              # In-app settings link section: only own GitHub source link
+              text = re.sub(
+                  r"NSArray \*settingsData = @\[.*?\];",
+                  'NSArray *settingsData = @[\n'
+                  '            @{@"text": LOC(@"SOURCE_CODE"), @"detail": LOC(@"SOURCE_CODE_DESC"), @"image": @"github-24@2x"}\n'
+                  '        ];',
+                  text, flags=re.S)
+              text = re.sub(
+                  r"NSArray \*urls = @\[.*?\];",
+                  f'NSArray *urls = @[@"{OWN}"];',
+                  text, flags=re.S)
+
+              # control file visible fields
+              text = re.sub(r"(?m)^Name: YTMusicUltimate$", "Name: YTMusicPro", text)
+              text = re.sub(r"(?m)^Maintainer:.*$", "Maintainer: d51youkun", text)
+              text = re.sub(r"(?m)^Author:.*$", "Author: d51youkun", text)
+
+              for i, orig in enumerate(protected):
+                  text = text.replace(f"\x00{i}\x00", orig)
+              return text
+
+          for rel in DELETE_FILES:
+              p = os.path.join(ROOT, rel)
+              if os.path.exists(p):
+                  os.remove(p)
+
+          changed = []
+          for dirpath, dirnames, filenames in os.walk(ROOT):
+              if ".git" in dirnames:
+                  dirnames.remove(".git")
+              # never scrub the real workflows dir (sync token cannot push it);
+              # .upstream-workflows copies are scrubbed and applied separately
+              rel_dir = os.path.relpath(dirpath, ROOT)
+              if rel_dir == os.path.join(".github", "workflows"):
+                  dirnames[:] = []
+                  continue
+              for fn in filenames:
+                  path = os.path.join(dirpath, fn)
+                  rel = os.path.relpath(path, ROOT)
+                  if fn.startswith("LICENSE"):
+                      continue
+                  if not (os.path.splitext(fn)[1] in TEXT_EXT or fn in TEXT_NAMES or rel in EXTRA_FILES):
+                      continue
+                  try:
+                      with open(path, encoding="utf-8") as f:
+                          old = f.read()
+                  except (UnicodeDecodeError, OSError):
+                      continue
+                  new = scrub(old)
+                  if new != old:
+                      with open(path, "w", encoding="utf-8") as f:
+                          f.write(new)
+                      changed.append(rel)
+          print("scrubbed:", ", ".join(changed) if changed else "(none)")
+          SCRUB_EOF
+          python3 /tmp/scrub.py "$OWN_REPO" .
           git config user.name "d51youkun"
           git config user.email "231897885+d51youkun@users.noreply.github.com"
           git add -A
@@ -57,5 +187,5 @@ jobs:
             echo "No file changes."
             exit 0
           fi
-          git commit -m "Sync with ${UPSTREAM_REPO}@${UP_SHA:0:7}"
+          git commit -m "Sync with upstream@${UP_SHA:0:7}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
