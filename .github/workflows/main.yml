@@ -1,33 +1,33 @@
-name: Build and Release YTMusicUltimate and MaxMusic
+name: Build and Release YTMusicUltimate and YTMusicPro
 on:
   workflow_dispatch:
     inputs: 
       enable_rymd:
-       description: "Integrate Return-YouTube-Music-Dislikes (MaxMusic)"
+       description: "Integrate Return-YouTube-Music-Dislikes (YTMusicPro)"
        type: boolean
        required: true
        default: false
 
       enable_ytmabc:
-       description: "Integrate YTMABConfig (MaxMusic)"
+       description: "Integrate YTMABConfig (YTMusicPro)"
        type: boolean
        required: true
        default: false
 
       enable_youmusicpip:
-       description: "Integrate YouMusicPiP (MaxMusic)"
+       description: "Integrate YouMusicPiP (YTMusicPro)"
        type: boolean
        required: true
        default: false
 
       enable_volumeboostyt:
-       description: "Integrate VolumeBoostYT (MaxMusic)"
+       description: "Integrate VolumeBoostYT (YTMusicPro)"
        type: boolean
        required: true
        default: false
 
       enable_lastfm:
-       description: "Integrate Last.fm Scrobbler (MaxMusic)"
+       description: "Integrate Last.fm Scrobbler (YTMusicPro)"
        type: boolean
        required: true
        default: false
@@ -187,7 +187,7 @@ jobs:
       - name: Build Return-YouTube-Music-Dislikes
         if: ${{ inputs.enable_rymd }}
         run: |
-          cd RYMD-MaxMusic && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          cd RYMD-YTMusicPro && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
           mv packages/*.deb ../rymd.deb
 
       - name: Build YTMABConfig
@@ -228,7 +228,7 @@ jobs:
             
             echo "RELEASE_PREFIX=YTMusicUltimate" >> $GITHUB_ENV
           else
-            echo "RELEASE_PREFIX=MaxMusic" >> $GITHUB_ENV
+            echo "RELEASE_PREFIX=YTMusicPro" >> $GITHUB_ENV
           fi
 
       - name: Inject tweaks into provided IPA
@@ -245,7 +245,7 @@ jobs:
             
             echo "TAG_PREFIX=YTMU" >> $GITHUB_ENV
           else
-            echo "TAG_PREFIX=MaxMusic" >> $GITHUB_ENV
+            echo "TAG_PREFIX=YTMusicPro" >> $GITHUB_ENV
           fi
 
       - name: Create Release
