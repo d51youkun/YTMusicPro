@@ -52,7 +52,7 @@ on:
 
       version:
         description: "YTMusicPro version"
-        default: "1.0.1"
+        default: "1.0.2"
         required: true
         type: string
 
@@ -245,6 +245,63 @@ jobs:
         run: |
           cyan -i ytm.ipa -o ${{ env.RELEASE_PREFIX }}_${{ inputs.version }}_${{ env.YTM_VERSION }}.ipa -uwsf *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} 
 
+      - name: Set internal version to mod version
+        env:
+          MOD_VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, plistlib, re, shutil, zipfile
+
+          mod = os.environ["MOD_VERSION"]
+          real = os.environ["YTM_VERSION"]
+          prefix = os.environ["RELEASE_PREFIX"]
+          src = f"{prefix}_{mod}_{real}.ipa"
+          dst = src + ".tmp"
+
+          plist_re = re.compile(
+              r"^Payload/[^/]+\.app/(Info\.plist|PlugIns/[^/]+\.appex/Info\.plist|Watch/[^/]+\.app/Info\.plist)$"
+          )
+          main_app = None
+          zin = zipfile.ZipFile(src)
+          for n in zin.namelist():
+              m = re.match(r"^(Payload/[^/]+\.app)/Info\.plist$", n)
+              if m:
+                  main_app = m.group(1)
+                  break
+          assert main_app, "main app Info.plist not found"
+          real_txt = f"{main_app}/YTMRealVersion.txt"
+
+          rewritten = []
+          with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
+              for item in zin.infolist():
+                  if item.filename == real_txt:
+                      continue  # re-added below (idempotent)
+                  zi = zipfile.ZipInfo(item.filename, date_time=item.date_time)
+                  zi.compress_type = item.compress_type
+                  zi.external_attr = item.external_attr
+                  zi.create_system = item.create_system
+                  if plist_re.match(item.filename):
+                      info = plistlib.loads(zin.read(item.filename))
+                      cur = info.get("CFBundleShortVersionString")
+                      if cur in (real, mod):
+                          info["CFBundleShortVersionString"] = mod
+                          info["CFBundleVersion"] = mod
+                          rewritten.append(item.filename)
+                          zout.writestr(zi, plistlib.dumps(info, fmt=plistlib.FMT_BINARY))
+                          continue
+                  with zin.open(item) as f, zout.open(zi, "w") as out:
+                      shutil.copyfileobj(f, out, 1024 * 1024)
+              zi = zipfile.ZipInfo(real_txt)
+              zi.compress_type = zipfile.ZIP_DEFLATED
+              zi.external_attr = 0o644 << 16
+              zout.writestr(zi, real + "\n")
+
+          os.replace(dst, src)
+          print("internal version set to", mod, "real declared in-process:", real)
+          print("rewritten plists:", rewritten)
+          assert rewritten, "no Info.plist rewritten"
+          PYEOF
+
       - name: Determines the Release Tag Prefix
         run: |
           if [ "${{ inputs.enable_rymd }}" = "false" ] && \
@@ -269,6 +326,7 @@ jobs:
             Base app: YouTube Music ${{ env.YTM_VERSION }}
             Downloads tab crash fix for the latest version.
             Last.fm scrobbler removed: the last.fm login page no longer opens on launch.
+            Internal version now shows the YTMusicPro version in My Apps (like LINE); in-process the app declares the real YouTube Music version.
           draft: true
 
       - name: Output Release URL
