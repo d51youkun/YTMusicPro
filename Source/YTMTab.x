@@ -119,7 +119,7 @@ static NSString *YTMUDownloadsTitle(void) {
                     } else if ([renderer respondsToSelector:@selector(setItemsArray:)]) {
                         NSMutableArray *mutableItems = [items mutableCopy];
                         [mutableItems addObject:ytmuRenderer];
-                        [(id)renderer setItemsArray:mutableItems];
+                        [(id)renderer performSelector:@selector(setItemsArray:) withObject:mutableItems];
                     }
                 }
             }
