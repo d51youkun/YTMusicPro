@@ -1,0 +1,61 @@
+name: Upstream sync
+
+# Mark02-2012/MaxMusic (MYmain) の新しい変更を自動で取り込む。
+# 6時間ごとに上流を確認し、変わっていたらこのリポジトリへ反映してコミットする。
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Sync from Mark02-2012/MaxMusic
+        env:
+          UPSTREAM_REPO: Mark02-2012/MaxMusic
+          UPSTREAM_BRANCH: MYmain
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "$UPSTREAM_BRANCH" \
+            "https://github.com/${UPSTREAM_REPO}.git" /tmp/upstream
+          UP_SHA="$(git -C /tmp/upstream rev-parse HEAD)"
+          echo "Upstream HEAD: $UP_SHA"
+          if [ -f .upstream-sync-sha ] && [ "$(cat .upstream-sync-sha)" = "$UP_SHA" ]; then
+            echo "Already up to date."
+            exit 0
+          fi
+          # 上流の全ファイルを反映する。
+          # .github/workflows/ は GITHUB_TOKEN では書き換えられないため除外し、
+          # 代わりに .upstream-workflows/ に写しを置く（差分が見えるように）。
+          # この同期ワークフロー自体と状態ファイルは消さない。
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/workflows/' \
+            --exclude='.upstream-sync-sha' \
+            /tmp/upstream/ ./
+          if [ -d /tmp/upstream/.github/workflows ]; then
+            mkdir -p .upstream-workflows
+            rsync -a --delete /tmp/upstream/.github/workflows/ .upstream-workflows/
+          fi
+          printf '%s' "$UP_SHA" > .upstream-sync-sha
+          git config user.name "d51youkun"
+          git config user.email "231897885+d51youkun@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No file changes."
+            exit 0
+          fi
+          git commit -m "Sync with ${UPSTREAM_REPO}@${UP_SHA:0:7}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
