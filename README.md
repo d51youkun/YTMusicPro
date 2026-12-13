@@ -114,7 +114,7 @@ found in YTMusic > Account.
   <summary>Return-YouTube-Music-Dislikes</summary>
    <p>Return-YouTube-Music-Dislikes is a tweak based on Return-YouTube-Dislikes that permit to view dislikes in YouTube Music app</p>
      <p><a href="https://github.com/PoomSmart/Return-YouTube-Music-Dislikes">Official repository</a> by <a href="https://github.com/PoomSmart">PoomSmart</a></p>
-     <p><a href="https://github.com/d51youkun/RYMD-YTMusicPro">My fork of it</a> (the one I'm using in YTMusicPro)</p>
+     <p><a href="https://github.com/d51youkun/RYMD-MaxMusic">My fork of it</a> (the one I'm using in YTMusicPro)</p>
    </details>
 
   <details>

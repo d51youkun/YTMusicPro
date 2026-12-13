@@ -216,11 +216,7 @@ jobs:
 
       - name: Build Modified YTMusicUltimate Tweak
         run: |
-          cd main
-          if ! make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless SIDELOADING=1 > /tmp/ytmult.log 2>&1; then
-            grep -E 'error:' /tmp/ytmult.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
-            exit 1
-          fi
+          cd main && make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless SIDELOADING=1
           mv packages/*.deb ../ytmult.deb
 
       - name: Determines the Release Title Prefix
@@ -237,7 +233,7 @@ jobs:
 
       - name: Inject tweaks into provided IPA
         run: |
-          cyan -i ytm.ipa -o ${{ env.RELEASE_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}.ipa -uwsf *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} 
+          cyan -i ytm.ipa -o ${{ env.RELEASE_PREFIX }}_2.4.1_${{ env.YTM_VERSION }}.ipa -uwsf *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} 
 
       - name: Determines the Release Tag Prefix
         run: |
@@ -255,13 +251,9 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ env.TAG_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}_(${{ github.run_number }})
-          name: ${{ env.RELEASE_PREFIX }} 1.0.0 (YouTube Music ${{ env.YTM_VERSION }})
-          files: ${{ env.RELEASE_PREFIX }}_1.0.0_${{ env.YTM_VERSION }}.ipa
-          body: |
-            YTMusicPro 1.0.0
-            Base app: YouTube Music ${{ env.YTM_VERSION }}
-            Downloads tab crash fix for the latest version.
+          tag_name: ${{ env.TAG_PREFIX }}_${{ env.YTM_VERSION }}_2.4.1_(${{ github.run_number }})
+          name: ${{ env.RELEASE_PREFIX }} 2.4.1 and ${{ env.YTM_VERSION }} 
+          files: ${{ env.RELEASE_PREFIX }}_2.4.1_${{ env.YTM_VERSION }}.ipa
           draft: true
 
       - name: Output Release URL
