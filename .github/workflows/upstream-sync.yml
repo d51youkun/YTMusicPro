@@ -1,6 +1,6 @@
 name: Upstream sync
 
-# Mark02-2012/MaxMusic (MYmain) の新しい変更を自動で取り込む。
+# Mark02-2012/MaxMusic (main) の新しい変更を自動で取り込む。
 # 6時間ごとに上流を確認し、変わっていたらこのリポジトリへ反映してコミットする。
 # 取り込み時に元開発者の名前・Telegram・寄付リンク等の表記は除去する。
 on:
@@ -26,7 +26,7 @@ jobs:
       - name: Sync from upstream
         env:
           UPSTREAM_REPO: Mark02-2012/MaxMusic
-          UPSTREAM_BRANCH: MYmain
+          UPSTREAM_BRANCH: main
           OWN_REPO: YTMusicPro
         run: |
           set -euo pipefail
