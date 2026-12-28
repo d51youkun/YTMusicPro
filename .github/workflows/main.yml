@@ -52,7 +52,7 @@ on:
 
       version:
         description: "YTMusicPro version"
-        default: "1.0.2"
+        default: "1.1.0"
         required: true
         type: string
 
