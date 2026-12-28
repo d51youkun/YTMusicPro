@@ -1,12 +1,12 @@
 #import "YTMUltimateSettingsController.h"
-#import "YTMusicProCardCell.h"
-#import "YTMusicProAudioController.h"
-#import "../Integrated/YTMusicProIntegrated.h"
+#import "MaxMusicCardCell.h"
+#import "MaxMusicAudioController.h"
+#import "../Integrated/MaxMusicIntegrated.h"
 #import "../Integrated/RYMD/RYMDSettingsController.h"
 #import <objc/message.h>
 
 // Implemented in Integrated/VolumeBoost/VolumeBoost.x
-extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
+extern void MaxMusicVolumeBoostDidChangeEnabled(BOOL enabled);
 
 @implementation YTMUltimateSettingsController
 
@@ -40,8 +40,8 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     SEL sectionHeaderPaddingSetter = NSSelectorFromString(@"setSectionHeaderTopPadding:");
     if ([self.tableView respondsToSelector:sectionHeaderPaddingSetter]) {
-        typedef void (*YTMusicProSectionHeaderPaddingSetter)(id, SEL, CGFloat);
-        ((YTMusicProSectionHeaderPaddingSetter)objc_msgSend)(self.tableView, sectionHeaderPaddingSetter, 14.0);
+        typedef void (*MaxMusicSectionHeaderPaddingSetter)(id, SEL, CGFloat);
+        ((MaxMusicSectionHeaderPaddingSetter)objc_msgSend)(self.tableView, sectionHeaderPaddingSetter, 14.0);
     }
     self.tableView.tintColor = [UIColor colorWithRed:1.0 green:0.22 blue:0.31 alpha:1.0];
     [self.view addSubview:self.tableView];
@@ -147,12 +147,12 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
     cell.detailTextLabel.textColor = [[UIColor whiteColor] colorWithAlphaComponent:0.58];
     cell.tintColor = accentColor ?: [UIColor colorWithRed:1.0 green:0.22 blue:0.31 alpha:1.0];
 
-    cell.backgroundView = [YTMusicProCardCell cardBackgroundViewWithInsets:UIEdgeInsetsMake(5, 0, 5, 0)
+    cell.backgroundView = [MaxMusicCardCell cardBackgroundViewWithInsets:UIEdgeInsetsMake(5, 0, 5, 0)
                                                              cornerRadius:14.0
                                                             fallbackColor:[UIColor colorWithWhite:1.0 alpha:0.055]
                                                            glassTintColor:nil
                                                               borderColor:[UIColor colorWithWhite:1.0 alpha:0.075]];
-    cell.selectedBackgroundView = [YTMusicProCardCell cardBackgroundViewWithInsets:UIEdgeInsetsMake(5, 0, 5, 0)
+    cell.selectedBackgroundView = [MaxMusicCardCell cardBackgroundViewWithInsets:UIEdgeInsetsMake(5, 0, 5, 0)
                                                                     cornerRadius:14.0
                                                                    fallbackColor:[UIColor colorWithRed:1.0 green:0.18 blue:0.27 alpha:0.14]
                                                                   glassTintColor:[UIColor colorWithRed:1.0 green:0.18 blue:0.27 alpha:0.18]
@@ -186,7 +186,7 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"cell"];
     if (cell == nil) {
-        cell = [[YTMusicProCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"cell"];
+        cell = [[MaxMusicCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"cell"];
     }
 
     else {
@@ -198,7 +198,7 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
     NSMutableDictionary *YTMUltimateDict = [NSMutableDictionary dictionaryWithDictionary:[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"YTMUltimate"]];
 
     if (indexPath.section == 0) {
-        cell = [[YTMusicProCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"masterSection"];
+        cell = [[MaxMusicCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"masterSection"];
 
         cell.textLabel.text = LOC(@"ENABLED");
         cell.textLabel.adjustsFontSizeToFitWidth = YES;
@@ -217,7 +217,7 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
     }
 
     if (indexPath.section == 1) {
-        cell = [[YTMusicProCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"settingsSection"];
+        cell = [[MaxMusicCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"settingsSection"];
 
         NSArray *settingsData = @[
             @{@"text": LOC(@"SOURCE_CODE"), @"detail": LOC(@"SOURCE_CODE_DESC"), @"image": @"github-24@2x"}
@@ -235,7 +235,7 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
     }
 
     if (indexPath.section == 2) {
-        cell = [[YTMusicProCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"integratedSection"];
+        cell = [[MaxMusicCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"integratedSection"];
 
         NSArray *integratedData = @[
             @{@"title": @"VolumeBoostYT", @"desc": LOC(@"MM_VOLUMEBOOST_DESC"), @"image": @"speaker.wave.3", @"key": MMIntegratedVolumeBoostKey},
@@ -269,7 +269,7 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
     }
 
     if (indexPath.section == 3) {
-        cell = [[YTMusicProCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"cacheSection"];
+        cell = [[MaxMusicCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"cacheSection"];
 
         cell.textLabel.text = LOC(@"CLEAR_CACHE");
 
@@ -289,7 +289,7 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
     }
 
     if (indexPath.section == 4) {
-        cell = [[YTMusicProCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"linkSection"];
+        cell = [[MaxMusicCardCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"linkSection"];
 
         NSArray *settingsData = @[
             @{@"text": LOC(@"SOURCE_CODE"), @"detail": LOC(@"SOURCE_CODE_DESC"), @"image": @"github-24@2x"}
@@ -347,7 +347,7 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
                                  [ThemeSettingsController class],
                                  [NavBarSettingsController class],
                                  [OtherSettingsController class],
-                                 [YTMusicProAudioController class]];
+                                 [MaxMusicAudioController class]];
 
         if (indexPath.row >= 0 && indexPath.row < controllers.count) {
             UIViewController *controller = [[controllers[indexPath.row] alloc] init];
@@ -427,7 +427,7 @@ extern void YTMusicProVolumeBoostDidChangeEnabled(BOOL enabled);
     [defaults setObject:YTMUltimateDict forKey:@"YTMUltimate"];
 
     // VolumeBoostYT must drop any active boost right away when it is switched off.
-    if (sender.tag == 0) YTMusicProVolumeBoostDidChangeEnabled([sender isOn]);
+    if (sender.tag == 0) MaxMusicVolumeBoostDidChangeEnabled([sender isOn]);
 }
 
 - (void)toggleMasterSwitch:(UISwitch *)sender {
