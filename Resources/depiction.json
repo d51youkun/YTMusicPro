@@ -1,6 +1,6 @@
   {
     "minVersion": "0.1",
-    "headerImage": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/banner.png",
+    "headerImage": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/beta/Resources/banner.png",
     "class": "DepictionTabView",
     "tintColor": "#E36678",
     "tabs": [
@@ -9,13 +9,13 @@
                 {
                     "class": "DepictionSubheaderView",
                     "useBottomMargin": false,
-                    "title": "YTMusicUltimate",
+                    "title": "YTMusicPro",
                     "useBoldText": true
                 },
                 {
                     "useSpacing": true,
                     "class": "DepictionMarkdownView",
-                    "markdown": "The best tweak for YouTube Music iOS"
+                    "markdown": "YTMusicPro customizes YouTube Music with offline track and playlist downloads."
                 },
                 {
                     "spacing": 8,
@@ -25,23 +25,23 @@
                     "screenshots": [
                         {
                             "accessibilityText": "Screenshot0",
-                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn1.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/beta/Resources/scrn1.png"
                         },
                         {
                             "accessibilityText": "Screenshot1",
-                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn2.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/beta/Resources/scrn2.png"
                         },
                         {
                             "accessibilityText": "Screenshot2",
-                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn3.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/beta/Resources/scrn3.png"
                         },
                         {
                             "accessibilityText": "Screenshot3",
-                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn4.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/beta/Resources/scrn4.png"
                         },
                         {
                             "accessibilityText": "Screenshot4",
-                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/MYmain/Resources/scrn5.png"
+                            "url": "https://raw.githubusercontent.com/d51youkun/YTMusicPro/beta/Resources/scrn5.png"
                         }
                     ],
                     "itemSize": "{160, 275.41333333333336}",
@@ -49,7 +49,7 @@
                     "itemCornerRadius": 6
                 },
                 {
-                    "markdown": "### Features:\n- Download audios, cover images\n- Remove ads\n- Background playback\n- Interface customization: Remove tabs or other elements, enable OLED mode\n- Player settings: Modify player elements, default playback mode\n- Built-in SponsorBlock\n- And much, much more\n\n*YouTube Music Ultimate preferences can be found under YouTube Music settings*",
+                    "markdown": "### Features:\n- Download individual tracks and playlists for offline playback\n- Save cover images and organize downloads into playlists\n- Remove ads and enable background playback\n- Customize the interface, player, and navigation\n- Built-in SponsorBlock\n\n*YTMusicPro preferences can be found under YouTube Music settings*\n\n### Links:\n- [GitHub profile](https://github.com/d51youkun)\n- [YTMusicPro repository](https://github.com/d51youkun/YTMusicPro)\n- [GitHub channel](https://github.com/d51youkun/YTMusicPro)",
                     "class": "DepictionMarkdownView",
                     "useBottomMargin": false,
                     "title": "markdown-description",
@@ -63,7 +63,7 @@
                     "class": "DepictionSpacerView"
                 },
                 {
-                    "text": "d51youkun & d51youkun",
+                    "text": "d51youkun · upstream: d51youkun & d51youkun",
                     "class": "DepictionTableTextView",
                     "title": "Developers"
                 },

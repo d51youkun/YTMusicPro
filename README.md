@@ -1,10 +1,4 @@
-[YTMU+Latest]: https://github.com/d51youkun/YTMusicPro/releases)/YTMusicPro_2.4.1_9.37.2.ipa
-
-[YTMUlatest]: https://github.com/d51youkun/YTMusicPro/releases)/YTMusicUltimate_2.4.1_9.37.2.ipa
-
-[YTMU+no-YMP]: https://github.com/d51youkun/YTMusicPro/releases)/YTMusicPro_no_YMP_2.4.1_9.37.2.ipa
-
-<h1 p align="center">YTMusicPro (ex YTMUltimate+)</h1>
+<h1 p align="center">YTMusicPro</h1>
    
 <p align="center">
 <td><img src="Resources/IMG_5914.png" width=500
@@ -15,7 +9,7 @@
 </p>
 
 <p align="center">
-The best fork of <a href="https://github.com/d51youkun/YTMusicPro">YTMusicUltimate</a> that adds more tweaks and more customizzation for downloaded songs for the YouTube Music app on iOS.
+The best fork of <a href="https://github.com/d51youkun/YTMusicPro">YTMusicUltimate</a> that adds more features and customizzations for the YouTube Music app on iOS.
 
 <h2 p align="center">Disclaimer</h2>
 <p align="center">
@@ -29,29 +23,27 @@ The best fork of <a href="https://github.com/d51youkun/YTMusicPro">YTMusicUltima
    <a href="#so-what-is-ytmusicpro">More info about YTMusicPro</a>
 
 ## Bug reporting
-**In the repo may be some issues, so please report any issue in the [Issues](https://github.com/d51youkun/YTMusicPro/issues) section.**
+**In the mod may be some issues, so please report any issue in the [Issues](https://github.com/d51youkun/YTMusicPro/issues) section.**
 
 
 ## Download Links
 
-* **Jailbreak (Only YTMusicUltimate) DEPRECATED, WILL FIX:**
-Add __[https://github.com/d51youkun/YTMusicPro](https://github.com/d51youkun/YTMusicPro)__ to your favorite installer and download latest version from __[Releases](https://github.com/d51youkun/YTMusicPro/releases)__ page.
-
-(arm.deb version for Rootful and arm64.deb version for Rootless devices)
+* **Jailbreak:**
+Download the ready deb file from my [GitHub channel](https://github.com/d51youkun/YTMusicPro) or create it by yourself with GitHub Actions, with the Generate Deb File workflow, keep reading for istructions:
 
 * **Sideloading:**
 You can find pre-built IPAs in my [GitHub channel](https://github.com/d51youkun/YTMusicPro), but can also build one yourself, keep reading:
 
-## How to build a YTMusicUltimate and YTMusicPro IPA by yourself using Github actions
+## How to build a YTMusicPro IPA by yourself using Github actions
 
 >[!NOTE]
 >If this is your first time here, start from step 1.
 >
 >If you already forked my repository and built an IPA before, skip steps 1 and 2. Instead, click on the "Sync fork" button to get the latest version of the tweaks and continue through step 3.
 
-1. Fork this repository using the fork button on the top right.
+1. [Fork this repository](https://github.com/d51youkun/YTMusicPro/fork) using this link or the fork button on the top right.
 2. On your forked repository, go to Repository Settings > Actions, enable Read and Write permissions.
-3. Go to the Actions tab on your forked repo, click on "Build and Release YTMusicUltimate and YTMusicPro" located on the left side. Click "Run workflow" button located on the right side.
+3. Go to the Actions tab on your forked repo, click on "Build and Release YTMusicPro" located on the left side. Click "Run workflow" button located on the right side.
 4. Find a decrypted YTMusic .ipa file (read [this](#how-to-find-decrypted-youtube-music-ipas) if you don't know where to find one) and upload it to a file provider (filebin.net, Dropbox or catbox.moe is recommended; IF YOU USED DROPBOX, YOU HAVE TO CHANGE THE FINAL PART OF THE LINK FROM dl=0 TO dl=1). Paste the url to the necessary field, select the extra tweaks you want and click "Run workflow".
 5. Wait for the build to finish. You can download the tweaked IPA from the releases section of your forked repo. (If you can't find the releases section, go to your forked repo and add /releases to the url. i.e github.com/user/YTMUltimatePLUS/releases)
 
@@ -79,7 +71,7 @@ You can find pre-built IPAs in my [GitHub channel](https://github.com/d51youkun/
 If the github action works and you cannot find where you can download the result, you need to add /releases to the url of your forked repository. It'll probably look like this: https://github.com/YOURUSERNAME/YTMUltimatePLUS/releases, don't forget to replace the YOURUSERNAME part with your username on GitHub. It may seem invisible but if the github action is successful, IPA will be there as a draft relelase.
 
 ## So.. What is YTMusicPro
-YTMusicPro is simply a fork of the original [YTMusicUltimate](https://github.com/d51youkun/YTMusicUltimate) by [d51youkun](https://github.com/d51youkun), but with more integrated tweaks and with custom downloads features.
+YTMusicPro is simply a fork of the original [YTMusicUltimate](https://github.com/d51youkun/YTMusicUltimate) by [d51youkun](https://github.com/d51youkun), but with more features and a really cool UI.
 
 ## YTMusicPro versions changelog
  * **1.0 (May 29 2026)**:
@@ -103,40 +95,37 @@ YTMusicPro is simply a fork of the original [YTMusicUltimate](https://github.com
 
 • Removed YouMusicPiP from my pre-compiled IPAs, but you can still integrate it by yourself with GitHub Actions</p>
 
-## Added tweaks
->[!NOTE]
->All added tweaks preferences can be found in YTMusic > Account, except for VolumeBoostYT, YouMusicPiP and YTMABConfig (Because them don't have a preferences section in settings or have it in YTMusic > Account > Settings).
->
->YTMusicUltimate preferences can be
-found in YTMusic > Account.
-  
- <details>
-  <summary>Return-YouTube-Music-Dislikes</summary>
-   <p>Return-YouTube-Music-Dislikes is a tweak based on Return-YouTube-Dislikes that permit to view dislikes in YouTube Music app</p>
-     <p><a href="https://github.com/PoomSmart/Return-YouTube-Music-Dislikes">Official repository</a> by <a href="https://github.com/PoomSmart">PoomSmart</a></p>
-     <p><a href="https://github.com/d51youkun/RYMD-MaxMusic">My fork of it</a> (the one I'm using in YTMusicPro)</p>
-   </details>
+  * **1.4 (December 21 2026)**:
+  <p>• YTMusicPro is now a literal fork of YTMusicUltimate, featuring a redesigned UI, optional Liquid Glass, additional functions, and other integrated tweaks
 
-  <details>
-   <summary>YTMABConfig</summary>
-    <p>YTMABConfig is a tweak that permit to view and change A/B flags of YouTube Music</p>
-     <p><a href="https://github.com/PoomSmart/YTMABConfig">Official repository</a> by <a href="https://github.com/PoomSmart">PoomSmart</a></p>
-  </details>
+• Added support for iOS 15 and 16 (IPA "YTMusicPro_1.4_8.21.3")
 
-  <details>
-   <summary>YouMusicPiP</summary>
-   <p>YouMusicPiP is a tweak based on YouPiP that enable PiP in YouTube Music when you select video mode on the song and exit from the app</p>
-     <p><a href="https://github.com/PoomSmart/YouMusicPiP">Official repository</a> by <a href="https://github.com/PoomSmart">PoomSmart</a></p>
-  </details>
+• Fixed playlist downloads
 
-   <details>
-     <summary>VolumeBoostYT</summary>
-     <p>VolumeBoostYT is a tweak that was created for YouTube, but it's also compatible with YouTube Music, that permit to adjust and boost your volume from 0 to 2000% with gestures</p>
-     <p><a href="https://github.com/VasirakCalgux/VolumeBoostYT">Official repository</a> by <a href="https://github.com/VasirakCalgux">VasirakCalgux</a></p>
-   </details>
+• Removed last.fm (http://last.fm/), as it no longer works due to the requirement of a Premium version subscription
 
-   <details>
-     <summary>Last.fm Scrobbler</summary>
-     <p>Last.fm Scrobbler for YouTube Music</a> is a tweak to port the <a href="last.fm">Last.fm</a> scrubbler feature on YouTube Music</p>
-     <p><a href="https://github.com/ImMALWARE/ios-yt-music-last.fm">Official repository</a> by <a href="https://github.com/ImMALWARE">ImMALWARE</a></p>
-   </details>
+• Provided the .deb file for jailbreak users as well</p>
+
+  * **1.5 (December 27 2026)**:
+  <p>• Added audio effects, allowing you to change the speed, bass, and reverb of songs. The button to access these settings is available in the player, miniplayer, and offline player. Selected effects are remembered across all areas, even after restarting the app
+
+• Added audio-only mode and SponsorBlock for podcasts
+
+• Added the ability to import phone audio files from the download section
+
+• Added a menu to choose the download location for songs (YTMusicPro, Files, or Share)
+
+• Added Liquid Glass to the miniplayer
+
+• Fixed all types of crashes
+
+• Fixed the tab bar becoming extra large
+
+• Fixed overlapping buttons and text in the download section
+
+• Fixed a visual bug in YTMusicPro settings</p>
+
+## Contributors
+- [itzzace](https://github.com/itzzace): part of the code (the liquid glass) is adapted from [YTMACE](https://github.com/itzzace/ytmace), MIT License, see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+- [coolgamer1234007](https://github.com/coolgamer1234007): Tester
+- will add other contributors soon
