@@ -224,7 +224,7 @@ jobs:
         run: |
           cd main
           if ! make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless SIDELOADING=1 > /tmp/ytmult.log 2>&1; then
-            grep -E 'error:' /tmp/ytmult.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E 'error:|Error|undefined|duplicate' /tmp/ytmult.log | head -30 | while IFS= read -r line; do echo "::error::$line"; done; tail -40 /tmp/ytmult.log
             exit 1
           fi
           mv packages/*.deb ../ytmult.deb
