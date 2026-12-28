@@ -236,7 +236,7 @@ jobs:
              [ "${{ inputs.enable_youmusicpip }}" = "false" ] && \
              [ "${{ inputs.enable_ytmabc }}" = "false" ]; then
             
-            echo "RELEASE_PREFIX=YTMusicUltimate" >> $GITHUB_ENV
+            echo "RELEASE_PREFIX=YTMusicPro" >> $GITHUB_ENV
           else
             echo "RELEASE_PREFIX=YTMusicPro" >> $GITHUB_ENV
           fi
@@ -321,7 +321,7 @@ jobs:
              [ "${{ inputs.enable_ytmabc }}" = "false" ] && \
              [ "${{ inputs.enable_lastfm }}" = "false" ]; then
             
-            echo "TAG_PREFIX=YTMU" >> $GITHUB_ENV
+            echo "TAG_PREFIX=YTMusicPro" >> $GITHUB_ENV
           else
             echo "TAG_PREFIX=YTMusicPro" >> $GITHUB_ENV
           fi
